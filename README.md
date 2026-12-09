@@ -93,19 +93,13 @@ EXE nhúng toàn bộ HTML/CSS/JS và SDK WebView2 cần thiết. Máy vẫn c�
 
 ## Đưa lên GitHub Pages
 
-### Cách 1 — Tự động bằng GitHub Actions (khuyến nghị)
+1. Đẩy toàn bộ nội dung dự án lên repository GitHub, giữ nguyên cấu trúc thư mục gồm `index.html`, `css/`, `js/` và `assets/`.
+2. Trong repository, mở **Settings → Pages**.
+3. Ở **Build and deployment → Source**, chọn **Deploy from a branch**.
+4. Chọn nhánh `main`, thư mục `/(root)`, rồi bấm **Save**.
+5. Đợi GitHub Pages publish xong. Mỗi lần push thay đổi lên `main`, trang sẽ tự cập nhật.
 
-1. Tạo repository mới trên GitHub rồi upload toàn bộ thư mục này (giữ nguyên cấu trúc).
-2. Vào **Settings → Pages → Build and deployment → Source**, chọn **GitHub Actions**.
-3. Mỗi lần push lên nhánh `main`, workflow `.github/workflows/pages.yml` sẽ tự deploy.
-4. Game sẽ có tại `https://<tên-tài-khoản>.github.io/<tên-repo>/`.
-
-### Cách 2 — Deploy trực tiếp từ nhánh
-
-1. Upload code lên GitHub.
-2. Vào **Settings → Pages**, chọn **Deploy from a branch**.
-3. Chọn nhánh `main` và thư mục `/ (root)`, bấm **Save**.
-4. Chờ 1–2 phút rồi mở link GitHub Pages.
+Link sẽ có dạng `https://<tên-tài-khoản>.github.io/<tên-repo>/`.
 
 File `.nojekyll` đã có sẵn để GitHub Pages phục vụ mọi file tĩnh đúng cách.
 
