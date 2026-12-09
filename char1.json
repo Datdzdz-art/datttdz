@@ -1,0 +1,27 @@
+{
+  "id": 2,
+  "source_image": "images.jpg",
+  "name": "Son Goku",
+  "franchise": "Dragon Ball",
+  "style": "Roblox 3D Blocky Avatar (Classic R6/R15 style)",
+  "appearance": {
+    "hair": {
+      "color": "Black",
+      "style": "Iconic messy spiky hair with bangs"
+    },
+    "face": {
+      "expression": "Determined, slight smirk",
+      "eye_color": "Black"
+    },
+    "outfit": {
+      "type": "Turtle School Gi",
+      "top_and_pants_color": "Orange",
+      "undershirt_color": "Dark Blue",
+      "belt": "Dark Blue sash tied at the waist",
+      "wristbands": "Dark Blue",
+      "symbol": "Turtle kanji (亀) on white circle on left chest",
+      "boots": "Dark Blue martial arts boots with red trim and yellow/brown ties"
+    },
+    "pose": "Standing straight in default neutral Roblox stance"
+  }
+}

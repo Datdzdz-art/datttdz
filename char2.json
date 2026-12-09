@@ -1,0 +1,25 @@
+{
+  "id": 1,
+  "source_image": "images (1).jpg",
+  "name": "Vegeta",
+  "franchise": "Dragon Ball",
+  "style": "Roblox 3D Blocky Avatar (Cel-shaded / Outline style)",
+  "appearance": {
+    "hair": {
+      "color": "Black",
+      "style": "Spiky upward-pointing Saiyan hair with widow's peak"
+    },
+    "face": {
+      "expression": "Serious, frowning, confident scowl",
+      "eye_color": "Black with white sclera"
+    },
+    "outfit": {
+      "type": "Saiyan Battle Armor",
+      "bodysuit_color": "Royal Blue",
+      "armor_vest": "White with gold shoulder straps and waist trim",
+      "gloves": "White",
+      "boots": "White with gold-striped toes"
+    },
+    "pose": "Standing with arms crossed across chest, looking forward"
+  }
+}

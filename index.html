@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Cà Rốt vs Ca Đíc — Đấu trường Saiyan</title>
+  <meta name="description" content="Game đối kháng 2D Cà Rốt vs Ca Đíc: chế độ 1 người đấu bot AI 4 độ khó hoặc 2 người cùng máy, combo 3 đòn, Ki Blast, Kamehameha, Siêu Nộ toàn bản đồ, guard break và tùy chỉnh phím.">
+  <meta name="theme-color" content="#070b16">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/fonts/google-fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <div class="stage" id="stage">
+      <canvas id="game" width="1280" height="720" aria-label="Sân đấu Cà Rốt và Ca Đíc"></canvas>
+
+      <button id="pauseBtn" class="pause-btn is-hidden" type="button" aria-label="Tạm dừng">II</button>
+
+      <!-- ============================ MENU ============================ -->
+      <section id="menu" class="overlay menu-overlay" aria-label="Menu chính">
+        <header class="menu-header">
+          <div class="brand">
+            <span class="brand-kicker">ROBLOX SAIYAN SHOWDOWN</span>
+            <h1 class="brand-title">
+              <span class="brand-carrot">CÀ RỐT</span>
+              <em>VS</em>
+              <span class="brand-cadic">CA ĐÍC</span>
+            </h1>
+            <p class="brand-sub">Đấu trường Tenkaichi · 1P đấu Bot hoặc 2P cùng máy · Tùy chỉnh phím</p>
+          </div>
+          <div class="top-actions">
+            <button class="ghost-btn" id="keyBtn" type="button">PHÍM TẮT</button>
+            <button class="ghost-btn" id="guideBtn" type="button">HƯỚNG DẪN</button>
+            <button class="ghost-btn sound-toggle" data-sound-toggle type="button">
+              <span data-sound-label>ÂM THANH: BẬT</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="menu-grid">
+          <article class="fighter-card fighter-carrot">
+            <div class="card-tag">P1 · BẠN ĐIỀU KHIỂN</div>
+            <div class="fighter-portrait">
+              <img src="assets/char-carrot-cutout.png" alt="Cà Rốt">
+            </div>
+            <h2>CÀ RỐT</h2>
+            <p class="card-role">Chiến binh Saiyan</p>
+            <p class="card-desc">Cân bằng giữa tốc độ và sát thương. Combo tay nhanh, Kamehameha ổn định, rất hợp để học game.</p>
+            <div class="perk-row">
+              <span>Cân bằng</span><span>Combo tốt</span><span>Dễ chơi</span>
+            </div>
+          </article>
+
+          <div class="match-panel">
+            <div class="vs-badge" aria-hidden="true">VS</div>
+            <div class="panel-block">
+              <div class="panel-label">CHẾ ĐỘ CHƠI</div>
+              <div class="mode-grid" role="group" aria-label="Chọn chế độ chơi">
+                <button class="mode-btn is-active" data-mode="1p" type="button" aria-pressed="true">
+                  <strong>1 NGƯỜI</strong><span>Đấu với bot</span>
+                </button>
+                <button class="mode-btn" data-mode="2p" type="button" aria-pressed="false">
+                  <strong>2 NGƯỜI</strong><span>Cùng một máy</span>
+                </button>
+              </div>
+              <p class="mode-note" id="modeNote">Chọn độ khó cho bot ở bên dưới.</p>
+            </div>
+            <div class="panel-block" id="difficultyBlock">
+              <div class="panel-label">CHỌN ĐỘ KHÓ CỦA BOT</div>
+              <div class="difficulty-grid" role="group" aria-label="Chọn độ khó">
+                <button class="diff-btn" data-difficulty="easy" type="button" aria-pressed="false">
+                  <strong>DỄ</strong><span>Làm quen</span>
+                </button>
+                <button class="diff-btn" data-difficulty="normal" type="button" aria-pressed="false">
+                  <strong>THƯỜNG</strong><span>Vừa sức</span>
+                </button>
+                <button class="diff-btn" data-difficulty="hard" type="button" aria-pressed="false">
+                  <strong>KHÓ</strong><span>Phản xạ nhanh</span>
+                </button>
+                <button class="diff-btn" data-difficulty="hell" type="button" aria-pressed="false">
+                  <strong>ĐỊA NGỤC</strong><span>Gần như hoàn hảo</span>
+                </button>
+              </div>
+              <p class="difficulty-blurb" id="difficultyBlurb"></p>
+            </div>
+
+            <button class="start-btn" id="startBtn" type="button">
+              <span class="start-glow"></span>
+              <span class="start-text">VÀO TRẬN</span>
+              <span class="start-sub">ENTER · hoặc bấm vào đây</span>
+            </button>
+
+            <div class="quick-tips" id="quickTips">
+              <span><kbd>A</kbd><kbd>D</kbd> di chuyển</span>
+              <span><kbd>J</kbd> combo 3 đòn</span>
+              <span><kbd>U</kbd> Siêu Nộ khi MAX Ki</span>
+            </div>
+          </div>
+
+          <article class="fighter-card fighter-cadic">
+            <div class="card-tag" id="p2CardTag">P2 · BOT</div>
+            <div class="fighter-portrait">
+              <img src="assets/char-cadic-cutout.png" alt="Ca Đíc">
+            </div>
+            <h2>CA ĐÍC</h2>
+            <p class="card-role">Hoàng tử Saiyan</p>
+            <p class="card-desc">Lối đánh áp đảo, nhiều chiêu tầm xa và cực kỳ khó chịu khi đã đầy Ki. Đừng để hắn gồng!</p>
+            <div class="perk-row">
+              <span>Áp đảo</span><span>Tầm xa</span><span>Siêu Nộ</span>
+            </div>
+          </article>
+        </div>
+
+        <footer class="menu-footer">
+          <span>HOẠT ẢNH / NHÂN VẬT: mô hình khối Roblox-style dựng bằng Canvas.</span>
+          <span>ÂM THANH &amp; NHẠC: tổng hợp bằng WebAudio, không kèm file bản quyền.</span>
+        </footer>
+      </section>
+
+      <!-- ============================ GUIDE ============================ -->
+      <section id="guideOverlay" class="overlay guide-overlay is-hidden" aria-label="Hướng dẫn chơi">
+        <div class="guide-card">
+          <div class="guide-head">
+            <div>
+              <span class="overline">CẨM NANG CHIẾN ĐẤU</span>
+              <h2>ĐIỀU KHIỂN &amp; CƠ CHẾ</h2>
+            </div>
+            <button class="close-btn" id="guideCloseBtn" type="button" aria-label="Đóng hướng dẫn">✕</button>
+          </div>
+
+          <div class="guide-columns">
+            <div class="guide-col">
+              <h3>Bàn phím</h3>
+              <ul class="key-list">
+                <li><span><kbd>A</kbd><kbd>D</kbd></span><span>Di chuyển / chạy</span></li>
+                <li><span><kbd>W</kbd></span><span>Nhảy (giữ hướng để nhảy xa)</span></li>
+                <li><span><kbd>S</kbd></span><span>Giữ để đỡ đòn (hao Guard)</span></li>
+                <li><span><kbd>J</kbd></span><span>Đấm — bấm tiếp để combo 3 đòn</span></li>
+                <li><span><kbd>K</kbd></span><span>Ki Blast (tốn 14 Ki)</span></li>
+                <li><span><kbd>L</kbd></span><span>Kamehameha (tốn 42 Ki)</span></li>
+                <li><span><kbd>I</kbd></span><span>Rush combo 4 đòn (tốn 28 Ki)</span></li>
+                <li><span><kbd>U</kbd></span><span>Siêu Nộ toàn bản đồ (cần MAX Ki)</span></li>
+                <li><span><kbd>Shift</kbd>/<kbd>F</kbd></span><span>Lướt có i-frame</span></li>
+                <li><span><kbd>O</kbd></span><span>Giữ để gồng hồi Ki</span></li>
+                <li><span><kbd>Esc</kbd>/<kbd>P</kbd></span><span>Tạm dừng · <kbd>M</kbd> bật/tắt âm thanh</span></li>
+              </ul>
+              <p class="guide-note">P1 mặc định: <kbd>A</kbd><kbd>D</kbd><kbd>W</kbd><kbd>S</kbd> · <kbd>J</kbd><kbd>K</kbd><kbd>L</kbd><kbd>U</kbd><kbd>I</kbd> · <kbd>Shift</kbd> lướt · <kbd>O</kbd> gồng.</p>
+              <p class="guide-note"><strong>P2 mặc định:</strong> <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> · <kbd>Z</kbd> đấm · <kbd>X</kbd> Ki · <kbd>C</kbd> Kame · <kbd>V</kbd> Siêu Nộ · <kbd>B</kbd> Rush · <kbd>F</kbd> lướt · <kbd>N</kbd> gồng.</p>
+              <p class="guide-note">Bấm <strong>PHÍM TẮT</strong> ở menu hoặc <strong>TÙY CHỈNH PHÍM</strong> khi tạm dừng để đổi bất kỳ phím nào.</p>
+            </div>
+
+            <div class="guide-col">
+              <h3>Mẹo thắng Bot</h3>
+              <div class="tip-card">
+                <h4>Chế độ 2 người</h4>
+                <p>Chọn <strong>2 NGƯỜI</strong> ở menu để chơi cùng máy. P1 dùng WASD + JKLUI, P2 dùng phím mũi tên + ZXCVB; cả hai có thể đổi phím riêng.</p>
+              </div>
+              <div class="tip-card">
+                <h4>Thanh HP · KI · GUARD</h4>
+                <p>HP đỏ là máu. Ki xanh hồi chậm, dùng cho chiêu thức. Guard vàng tụt khi đỡ đòn — cạn Guard sẽ bị choáng và ăn trọn combo.</p>
+              </div>
+              <div class="tip-card">
+                <h4>Đòn 3 hit &amp; trừ sát thương</h4>
+                <p>Đấm → Đá → Kết liễu. Combo càng dài, sát thương mỗi đòn càng giảm; đổi chiêu hoặc lùi ra để reset combo.</p>
+              </div>
+              <div class="tip-card">
+                <h4>Siêu Nộ</h4>
+                <p>Chỉ bật khi Ki đầy. Đòn này phủ toàn bản đồ, đỡ vẫn mất máu. Hãy gồng Ki ở khoảng cách an toàn rồi tung đòn kết liễu.</p>
+              </div>
+              <div class="tip-card">
+                <h4>Đỡ &amp; né</h4>
+                <p>Giữ S để đỡ, nhưng đừng giữ mãi. Lướt Shift có bất tử ngắn — dùng để xuyên qua Ki Blast hoặc thoát góc.</p>
+              </div>
+            </div>
+          </div>
+
+          <button class="primary-btn" id="guideCloseBtn2" type="button">ĐÃ HIỂU</button>
+        </div>
+      </section>
+
+      <!-- ============================ KEYBINDS ============================ -->
+      <section id="keyOverlay" class="overlay key-overlay is-hidden" aria-label="Tùy chỉnh phím tắt">
+        <div class="key-card">
+          <div class="guide-head">
+            <div>
+              <span class="overline">CẤU HÌNH ĐIỀU KHIỂN</span>
+              <h2>TÙY CHỈNH PHÍM TẮT</h2>
+            </div>
+            <button class="close-btn" id="keyCloseBtn" type="button" aria-label="Đóng tùy chỉnh phím">✕</button>
+          </div>
+
+          <p class="key-intro">Bấm vào ô phím rồi nhấn phím mới. Phím được lưu tự động trên trình duyệt này. Nhấn <kbd>Esc</kbd> để hủy khi đang chờ phím.</p>
+
+          <div class="key-columns">
+            <div class="key-col" id="keyColP1"></div>
+            <div class="key-col" id="keyColP2"></div>
+          </div>
+
+          <p class="key-hint" id="keyHint" aria-live="polite"></p>
+
+          <div class="result-actions key-actions">
+            <button class="primary-btn" id="keyCloseBtn2" type="button">XONG</button>
+            <button class="ghost-btn" id="keyResetBtn" type="button">KHÔI PHỤC MẶC ĐỊNH</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ PAUSE ============================ -->
+      <section id="pauseOverlay" class="overlay pause-overlay is-hidden" aria-label="Tạm dừng">
+        <div class="pause-card">
+          <span class="overline">TRẬN ĐẤU ĐANG TẠM DỪNG</span>
+          <h2>PAUSE</h2>
+          <div class="pause-actions">
+            <button class="primary-btn" id="resumeBtn" type="button">TIẾP TỤC</button>
+            <button class="ghost-btn" id="pauseRestartBtn" type="button">CHƠI LẠI</button>
+            <button class="ghost-btn" id="pauseKeysBtn" type="button">TÙY CHỈNH PHÍM</button>
+            <button class="ghost-btn sound-toggle" data-sound-toggle type="button">
+              <span data-sound-label>ÂM THANH: BẬT</span>
+            </button>
+            <button class="ghost-btn" id="pauseMenuBtn" type="button">VỀ MENU</button>
+          </div>
+          <p class="pause-hint">Nhấn <kbd>Esc</kbd> hoặc <kbd>P</kbd> để tiếp tục</p>
+        </div>
+      </section>
+
+      <!-- ============================ RESULT ============================ -->
+      <section id="resultOverlay" class="overlay result-overlay is-hidden" aria-label="Kết quả trận đấu">
+        <div class="result-card">
+          <div class="result-burst" aria-hidden="true"></div>
+          <img id="resultPortrait" class="result-portrait" src="assets/char-carrot-cutout.png" alt="">
+          <span class="overline">KẾT THÚC TRẬN ĐẤU</span>
+          <h2 id="resultTitle">CHIẾN THẮNG!</h2>
+          <p id="resultSubtitle" class="result-subtitle"></p>
+          <div class="result-score" id="resultScore">0 - 0</div>
+
+          <div class="result-stats">
+            <div><span id="statDamage">0</span><small>SÁT THƯƠNG</small></div>
+            <div><span id="statCombo">0</span><small>COMBO CAO NHẤT</small></div>
+            <div><span id="statHits">0</span><small>ĐÒN TRÚNG</small></div>
+          </div>
+
+          <div class="result-actions">
+            <button class="primary-btn" id="rematchBtn" type="button">CHƠI LẠI</button>
+            <button class="ghost-btn" id="resultMenuBtn" type="button">VỀ MENU</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/keybinds.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/fighter.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/renderer-char.js"></script>
+  <script src="js/renderer-head.js"></script>
+  <script src="js/renderer-hud.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

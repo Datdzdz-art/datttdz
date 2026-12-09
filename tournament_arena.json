@@ -1,0 +1,24 @@
+{
+  "id": 3,
+  "source_image": "images (2).jpg",
+  "name": "World Martial Arts Tournament Arena (Tenkaichi Budokai)",
+  "franchise": "Dragon Ball",
+  "style": "2D Pixel Art / Retro Fighting Game Stage",
+  "setting": {
+    "architecture": {
+      "type": "Traditional East Asian Martial Arts Pavilion",
+      "roof": "Thatched brown tiered roof with ornate golden horned demon/oni crests",
+      "main_signboard": {
+        "text": "天下一武道会",
+        "meaning": "Tenkaichi Budokai (Strongest Under the Heavens Martial Arts Tournament)",
+        "style": "White background with red border"
+      },
+      "entrance": "Ornate carved stone gate with white banner displaying red kanji '武' (Martial Arts) inside a circle",
+      "walls": "Orange-paneled perimeter walls flanked by stone pillars and horned demon reliefs"
+    },
+    "environment": {
+      "foreground": "Grey tiled stone tournament ring floor with white 'Tournament Arena' pixel text overlay",
+      "background": "Bright blue sky with fluffy white clouds, tropical palm trees, tall green banana leaves, and purple domed tents on the sides"
+    }
+  }
+}

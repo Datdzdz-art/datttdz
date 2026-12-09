@@ -1,246 +1,186 @@
-# Dragon Combat 2D
+# Cà Rốt vs Ca Đíc
 
-Game đối kháng 2D phong cách Dragon Ball, chạy trực tiếp trên trình duyệt bằng **HTML5 Canvas + JavaScript thuần**. Có Bot AI, Local 2 người và Online PvP thời gian thực qua **Node.js + Socket.IO**.
+Game đối kháng 2D chạy hoàn toàn trên trình duyệt, lấy cảm hứng từ đấu trường Tenkaichi Budokai. Bạn điều khiển **Cà Rốt** đối đầu với bot **Ca Đíc** trong thể thức **thắng 2/3 hiệp**. Toàn bộ nhân vật, hiệu ứng và âm thanh đều được vẽ/tổng hợp bằng code — không cần tải thêm thư viện, không cần bước build.
 
-![tech](https://img.shields.io/badge/Canvas-HTML5-orange) ![tech](https://img.shields.io/badge/Node.js-Socket.IO-green) ![tech](https://img.shields.io/badge/mobile-touch-blue)
+> Đây là dự án fan-made phi lợi nhuận. Nhân vật chỉ mang tính châm biếm/parody, không liên kết với bất kỳ nhà phát hành nào.
 
-## 1. Tính năng đã có
+---
 
-- Sân đấu 2D nhìn ngang, background + mặt đất, hai đấu sĩ nguyên bản tạo hình khối kiểu Roblox bằng Canvas (không cần asset ngoài).
-- Chọn Tarin, võ sĩ du hành với áo khoác cam và khăn xanh, hoặc Veyra, hộ vệ giáp xanh tím với giáp bạc. Trong Bot/Local có thể chọn cả hai bên; Online mỗi người chọn nhân vật của mình.
-- 3 thanh: **HP**, **Ki**, **Guard**; đồng hồ 60 giây; thể thức thắng 2/3 hiệp.
-- Đòn đánh:
-  - Đánh thường tối đa 4 hit liên tiếp: đấm, đấm, đá, đá (có buffer input).
-  - Chưởng Ki có lõi sáng, đuôi năng lượng và tia phụ chuyển động.
-  - Gồng Ki tạo quả cầu giữa hai tay, hào quang nhiều lớp, vòng khí xoáy và tia năng lượng; hiệu ứng lớn dần khi Ki tăng.
-  - Nộ Kamehameha: gồng ngắn rồi bắn beam lớn.
-  - Siêu nộ: chỉ khi Ki đầy, có cutscene + flash + rung màn hình.
-  - Combo lao tới mục tiêu: đấm – đá – hất tung – đập xuống.
-  - Nhảy, lướt có i-frame, đỡ đòn, gồng nạp Ki.
-- Hitbox/hurtbox, knockback, hitstun, guard break, combo scaling chống khóa chết.
-- Projectile có thể bị đỡ, né bằng lướt, hoặc triệt tiêu khi va chạm.
-- Bot AI 3 độ khó: phản ứng, đỡ đòn, né, xả chưởng, combo, dùng Nộ/Siêu nộ.
-- Online PvP server authoritative: server mô phỏng trận đấu, client gửi input và nội suy snapshot.
-- Phòng đấu nhanh (quick match) hoặc phòng riêng bằng mã 5 ký tự.
-- Nút cảm ứng ảo cho điện thoại.
-- Có thể tùy chỉnh phím cho cả P1 và P2 trong menu; cấu hình lưu trên trình duyệt.
-- Chọn Tarin/Veyra ở menu; lựa chọn được đồng bộ qua trận Online và giữ nguyên khi chơi lại.
-- Có thể cài game thành PWA trên điện thoại/máy tính; sau khi tải game lần đầu khi có mạng, Bot và Local hoạt động offline.
-- Âm thanh tổng hợp bằng WebAudio (đấm, chưởng, beam, va chạm, nhạc nền) + nút bật/tắt.
-- Hiệu ứng: hào quang, tia sáng, hạt va chạm, rung màn hình, chớp sáng, afterimage khi lướt.
+## Tính năng
 
-## 2. Cài đặt và chạy
+- **Đối kháng 2D** với hitbox/hurtbox, knockback, hitstun, hitstop và screen shake.
+- **Combo 3 đòn** (đấm → đá → kết liễu), combo counter và **giảm sát thương theo chuỗi đòn**.
+- **Ki Blast** và **Kamehameha** — projectile có thể **triệt tiêu nhau khi va chạm**.
+- **Rush combo 4 đòn** lao tới đối thủ, đòn cuối hất văng.
+- **Siêu Nộ** toàn bản đồ: chỉ dùng khi **Ki đầy (100)**, có cutscene, đổi ánh sáng và đỡ vẫn mất máu.
+- **Lướt có i-frame** để xuyên projectile hoặc thoát góc.
+- **Guard** bị bào mòn khi đỡ; cạn Guard sẽ **vỡ guard**, choáng và ăn trọn combo.
+- **Gồng Ki** để hồi năng lượng, Ki cũng tự hồi chậm theo thời gian.
+- **4 độ khó bot**: Dễ / Thường / Khó / Địa Ngục — phản xạ, tỉ lệ đỡ đòn, né, combo và độ hung hãn tăng dần.
+- **Chế độ 2 người cùng máy**: P1 và P2 điều khiển riêng bằng hai bộ phím trên cùng bàn phím.
+- **Tùy chỉnh phím**: đổi phím cho từng hành động của P1/P2, lưu tự động và khôi phục mặc định.
+- **Chạy offline bằng EXE Windows**: WebView2 và tài nguyên game được đóng gói trong một file launcher.
+- **Best of 3**, đồng hồ đếm ngược, xử thắng theo máu khi hết giờ.
+- **HUD đầy đủ**: HP (đỏ), Ki (xanh), Guard (vàng), tên, số hiệp thắng.
+- **Màn hình kết quả** với thống kê sát thương / combo / số đòn, nút **Chơi lại** và **Về menu**.
+- **Hiệu ứng**: aura gồng, beam Kamehameha kiểu anime, hạt va chạm, afterimage khi lướt, rung màn hình khi đòn nặng.
+- **Âm thanh tổng hợp WebAudio**: đấm, Ki Blast, Kamehameha, gồng năng lượng, nhạc nền — bật/tắt bằng nút loa hoặc phím `M`.
+- **Responsive**: giữ tỉ lệ 16:9, letterbox trên mọi màn hình, hỗ trợ cả màn hình dọc.
 
-Yêu cầu: **Node.js 18+**.
+---
 
-```bash
-npm install
-npm start
-```
-
-Chạy toàn bộ kiểm thử:
-
-```bash
-npm test
-```
-
-Mở trình duyệt:
-
-```text
-http://localhost:3000
-```
-
-Nếu muốn đổi cổng:
-
-```bash
-# Windows PowerShell
-$env:PORT=8080; npm start
-
-# macOS / Linux
-PORT=8080 npm start
-```
-
-### Chơi online
-
-1. Mở 2 tab/2 máy khác nhau cùng vào `http://localhost:3000`.
-2. Bấm **Ghép nhanh** ở cả 2 tab, hoặc:
-   - Tab 1 bấm **Tạo phòng**, lấy mã 5 ký tự.
-   - Tab 2 nhập mã vào ô **MÃ PHÒNG** rồi bấm **Vào phòng**.
-3. Nếu chơi từ máy khác trong LAN, dùng IP của máy chạy server, ví dụ `http://192.168.1.10:3000`. Mở firewall cho cổng 3000 nếu cần.
-
-## 3. Điều khiển
-
-### Người chơi 1 (P1)
+## Điều khiển
 
 | Phím | Chức năng |
-|---|---|
-| `A` / `D` | Di chuyển trái / phải |
-| `W` | Nhảy |
-| `J` | Đánh thường (bấm liên tiếp tối đa 4 hit: đấm rồi đá) |
-| `K` | Chưởng ki |
-| `L` | Nộ – Kamehameha (giữ để gồng, thả/đủ thời gian để bắn) |
-| `U` | Siêu nộ (chỉ khi Ki đầy) |
-| `I` | Combo lao tới |
-| `Shift` | Lướt / dash |
-| `S` | Đỡ đòn (giữ) |
-| `Space` | Gồng nạp Ki (giữ) |
-| `Esc` | Về menu |
+| --- | --- |
+| `A` / `D` | Di chuyển / chạy |
+| `W` | Nhảy (giữ hướng để nhảy xa) |
+| `S` (giữ) | Đỡ đòn (hao Guard) |
+| `J` | Đấm — bấm tiếp để combo 3 đòn |
+| `K` | Ki Blast (tốn 14 Ki) |
+| `L` | Kamehameha (tốn 42 Ki) |
+| `I` | Rush combo 4 đòn (tốn 28 Ki) |
+| `U` | Siêu Nộ toàn bản đồ (cần MAX Ki) |
+| `Shift` / `F` | Lướt có i-frame |
+| `O` (giữ) | Gồng hồi Ki |
+| `Esc` / `P` | Tạm dừng |
+| `M` | Bật / tắt âm thanh |
 
-### Người chơi 2 khi đấu Local
+Có thể dùng **phím mũi tên** cho di chuyển/nhảy/đỡ và **Z X C V B N** cho các đòn đánh.
 
-| Phím | Chức năng |
-|---|---|
-| `←` / `→` | Di chuyển |
-| `↑` | Nhảy |
-| `↓` | Đỡ |
-| `0` / Numpad 0 | Gồng Ki |
-| `1` / Numpad 1 | Đánh thường |
-| `2` / Numpad 2 | Chưởng |
-| `3` / Numpad 3 | Nộ |
-| `4` / Numpad 4 | Siêu nộ |
-| `5` / Numpad 5 | Combo |
-| `6` / Numpad 6 / `ShiftRight` | Lướt |
+---
 
-Mở **Tùy chỉnh phím điều khiển** trong menu để gán lại phím cho cả hai người chơi. Chọn nút cạnh thao tác rồi nhấn phím mới; cấu hình được lưu trong trình duyệt hiện tại.
+## Chạy thử trên máy
 
-### Điện thoại
-
-- Trên thiết bị cảm ứng, bộ nút ảo tự bật. Có thể bật/tắt thủ công bằng nút **Nút cảm ứng** ở menu.
-- D-pad: trái/phải/nhảy/đỡ.
-- Cụm chiêu: Đấm, Chưởng, Combo, Lướt, Nộ, Siêu nộ, Đỡ, Gồng.
-- Mở game bằng Chrome/Edge trên HTTPS hoặc `localhost`, chọn **Cài ứng dụng** (hoặc menu trình duyệt → **Thêm vào màn hình chính**). Trên iPhone/iPad, dùng nút **Chia sẻ** → **Thêm vào MH chính**.
-- Mở ứng dụng khi đang có mạng ít nhất một lần để tải bộ game vào cache. Sau đó có thể chơi **Đấu với Bot** hoặc **Đấu cùng máy** khi offline; PvP Online vẫn cần Internet.
-
-### Ứng dụng Windows portable
-
-Tạo file `.exe` để chép sang máy Windows khác và chơi Bot/Local không cần cài Node.js:
+Dự án là static site thuần HTML/CSS/JS. Chỉ cần mở `index.html` bằng trình duyệt là chơi được. Tuy nhiên nên chạy qua HTTP server để tránh giới hạn tải file của trình duyệt:
 
 ```bash
-npm install
-npm run build:portable
+# Python 3
+python -m http.server 8765
+
+# hoặc Node.js
+npx serve .
 ```
 
-File build nằm trong `release/Combat-Offline-1.0.0.exe`. Mở file để chạy; bản portable không cần mạng và tắt các nút PvP Online. Để build `.exe`, máy build cần Windows, Node.js và kết nối mạng để tải Electron.
+Sau đó mở <http://127.0.0.1:8765>.
 
-## 4. Cấu trúc thư mục
+> Không có `npm install`, không có bundler, không có bước build.
+
+## Chơi offline trên Windows
+
+Sau khi build, file chạy độc lập nằm tại:
 
 ```text
-combat/
-├─ package.json
-├─ server.js                     # Express + Socket.IO + phòng đấu authoritative
-├─ desktop/
-│  └─ main.js                    # Electron portable app + server cục bộ
-├─ README.md
-├─ test/
-│  ├─ bot.test.js                # kiểm thử AI tích lực và bắn beam
-│  ├─ character-roster.test.js   # kiểm thử chọn và đồng bộ nhân vật
-│  ├─ desktop-server.test.js     # kiểm tra server cục bộ có thể nhúng trong app
-│  ├─ light-combo.test.js        # kiểm thử chuỗi đánh thường bốn hit
-│  ├─ pwa.test.js                # kiểm tra manifest và tài nguyên offline
-│  └─ renderer.test.js           # kiểm thử hiệu ứng và vẽ nhân vật khối
-└─ public/
-   ├─ index.html                 # menu, HUD, result, touch controls
-   ├─ manifest.webmanifest       # thông tin cài đặt PWA
-   ├─ sw.js                      # cache offline cho app shell
-   ├─ style.css                  # giao diện responsive
-   ├─ assets/
-   │  ├─ app-icon-192.png        # biểu tượng cài đặt 192px
-   │  ├─ app-icon-512.png        # biểu tượng cài đặt 512px
-   │  ├─ app-icon.svg            # favicon vector
-   │  └─ README.md               # ghi chú thay sprite thật
-   └─ js/
-      ├─ config.js               # CÂN BẰNG GAME: HP, Ki, Guard, damage, cooldown, AI
-      ├─ utils.js                # clamp, overlap, sanitize input, helper
-      ├─ main.js                 # khởi động, chuyển mode, nối các module
-      ├─ entities/
-      │  ├─ Player.js            # nhân vật, physics, state machine, hit/guard
-      │  ├─ Bot.js               # AI sinh input theo độ khó
-      │  └─ Skill.js             # projectile, collision, triệt tiêu beam
-      └─ systems/
-         ├─ Match.js             # trận đấu, round/phase, best-of-3, dùng chung client/server
-         ├─ GameLoop.js          # fixed timestep 60Hz + rAF
-         ├─ Input.js             # bàn phím 2 người + nút cảm ứng
-         ├─ Audio.js             # âm thanh WebAudio + nhạc nền
-         ├─ Network.js           # Socket.IO client, snapshot interpolation
-         ├─ Renderer.js          # vẽ background, nhân vật, beam, particle, cutscene
-         └─ UI.js                # menu, HUD, kết quả
+dist/CaRotVsCaDic.exe
 ```
 
-> `Match.js`, `Player.js`, `Bot.js`, `Skill.js` được viết theo UMD để **dùng chung** giữa browser và Node server. Nhờ vậy online PvP có server mô phỏng authoritative thay vì tin tưởng hoàn toàn client.
+Để biên dịch lại trên Windows PowerShell:
 
-## 5. Cách game hoạt động
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+.\build\build.ps1
+```
 
-### 5.1 Game loop
+Chạy kiểm thử đóng gói:
 
-- `GameLoop` dùng **fixed timestep** `1/60s` và bộ tích lũy (`accumulator`).
-- Mỗi frame `requestAnimationFrame`, game chạy tối đa 6 bước logic để tránh spiral of death khi tab bị lag.
-- Ở chế độ Bot/Local, client gọi `Match.step(input, dt)` rồi render snapshot.
-- Ở chế độ Online, client chỉ poll input, gửi lên server; server chạy cùng `Match.step` và trả snapshot về.
+```powershell
+.\build\build.ps1 -SelfTest
+```
 
-### 5.2 AI Bot
+EXE nhúng toàn bộ HTML/CSS/JS và SDK WebView2 cần thiết. Máy vẫn cần .NET Framework 4.8 và WebView2 Runtime; cả hai thường đã có trên Windows 10/11.
 
-`BotController` sinh ra đúng cấu trúc input giống người chơi (`held` và `pressed`), nên không cần code riêng trong Player.
+---
 
-Mỗi độ khó có:
-- `reaction`: thời gian phản ứng (Dễ 0.42s, Thường 0.21s, Khó 0.085s).
-- `blockChance`, `dodgeChance`: tỉ lệ đỡ/lướt khi có đòn hoặc projectile tới.
-- `aggression`, `skillChance`, `comboChance`, `chargeBias`.
+## Đưa lên GitHub Pages
 
-AI chia khoảng cách:
-- Xa: chạy tới, xả chưởng/Nộ nếu đủ Ki, đôi khi gồng.
-- Gần: đánh thường, combo, nhảy, lướt.
-- Khi bị projectile/đòn đe dọa: chọn đỡ hoặc lướt né.
+### Cách 1 — Tự động bằng GitHub Actions (khuyến nghị)
 
-### 5.3 Đồng bộ mạng online
+1. Tạo repository mới trên GitHub rồi upload toàn bộ thư mục này (giữ nguyên cấu trúc).
+2. Vào **Settings → Pages → Build and deployment → Source**, chọn **GitHub Actions**.
+3. Mỗi lần push lên nhánh `main`, workflow `.github/workflows/pages.yml` sẽ tự deploy.
+4. Game sẽ có tại `https://<tên-tài-khoản>.github.io/<tên-repo>/`.
 
-- Server Socket.IO là **trọng tài**:
-  - Nhận input từ 2 client.
-  - Chạy mô phỏng 60Hz bằng chính `Match` dùng chung.
-  - Broadcast snapshot 20Hz (`CONFIG.match.snapshotHz`).
-- Client online:
-  - Gửi input mỗi tick logic.
-  - Nhận snapshot, lưu history, render trễ ~95ms và **nội suy vị trí** giữa 2 snapshot để chuyển động mượt.
-- Edge input như “vừa bấm đấm” được server merge giữa các tick để không bị mất khi packet tới dày.
-- Server xử lý disconnect: người còn lại thắng do `forfeit`; có hỗ trợ **Chơi lại online** khi cả 2 bấm.
-- Đây là mô hình authoritative đơn giản, phù hợp game casual. Nếu cần chống lag công bằng hơn, có thể thêm client-side prediction + server reconciliation.
+### Cách 2 — Deploy trực tiếp từ nhánh
 
-## 6. Chỉnh cân bằng
+1. Upload code lên GitHub.
+2. Vào **Settings → Pages**, chọn **Deploy from a branch**.
+3. Chọn nhánh `main` và thư mục `/ (root)`, bấm **Save**.
+4. Chờ 1–2 phút rồi mở link GitHub Pages.
 
-Mở `public/js/config.js`:
+File `.nojekyll` đã có sẵn để GitHub Pages phục vụ mọi file tĩnh đúng cách.
 
-- `fighter.maxHp`, `maxKi`, `maxGuard`
-- `kiRegen`, `guardRegen`, `chargeKiRate`
-- `dashCooldown`, `dashInvuln`, `jumpVelocity`
-- `skills.kiBlast`, `skills.rage`, `skills.ultimate`, `skills.combo`
-- `comboScaling`
-- `ai.easy/normal/hard`
+---
 
-Sau khi sửa, chỉ cần tải lại trang. Server cũng dùng cùng file config nên online sẽ tự đồng bộ thông số.
+## Tinh chỉnh độ khó & cân bằng
 
-## 7. Thay đồ họa thật
+Mọi chỉ số nằm trong **một file duy nhất**: [`js/config.js`](js/config.js).
 
-Hiện tại nhân vật được vẽ bằng hình khối Canvas trong `Renderer.js` để chạy ngay không cần asset. Khi có sprite sheet:
+- `FIGHTER`: máu, tốc độ chạy/nhảy, trọng lực, hồi Ki, hồi Guard, thời gian vỡ guard…
+- `MATCH`: số máu, số hiệp cần thắng, thời gian mỗi hiệp.
+- `LIGHT_COMBO`: 3 đòn đấm/đá/kết liễu (sát thương, startup, active, recovery, hitstun, knockback).
+- `KI_BLAST`, `KAMEHAMEHA`, `SUPER`, `RUSH`: chi phí Ki, sát thương, hồi chiêu, tốc độ, hitbox.
+- `DASH`, `GUARD`, `COMBO`, `PROJECTILE`: i-frame, giảm sát thương combo, bán kính triệt tiêu projectile.
+- `AI.easy / normal / hard / hell`: phản xạ, tỉ lệ đỡ, né, combo, dùng chiêu, sai số, khoảng cách lý tưởng.
 
-1. Đặt file vào `public/assets/`, ví dụ `goku.png`.
-2. Thêm animation frames vào một file config atlas (idle/run/jump/dash/attack/hit/guard/charge/win/lose).
-3. Trong `Renderer._drawFighter`, thay phần vẽ shape bằng `ctx.drawImage(sheet, ...)` theo `p.state`, `p.animTime`, `p.action`.
-4. Có thể giữ nguyên toàn bộ logic Player/Match/Skill vì phần này độc lập hoàn toàn với renderer.
+Ví dụ muốn bot Địa Ngục phản xạ nhanh hơn:
 
-## 8. Gợi ý mở rộng
+```js
+hell: {
+  reaction: 0.06,      // giảm = phản xạ nhanh hơn
+  blockChance: 0.92,
+  dodgeChance: 0.78,
+  comboChance: 0.94,
+  ...
+}
+```
 
-- Thêm nhân vật với chỉ số và chiêu riêng (ví dụ Piccolo, Vegeta, Frieza) bằng cách tạo `CharacterConfig` + skin.
-- Thêm chiêu mới: đòn lao, phản đòn, teleport, chiêu đất, beam xuyên.
-- Thêm chọn nhân vật, màn hình loading, intro Vs.
-- Thêm server matchmaking theo rank (ELO), leaderboard lưu SQLite/MongoDB.
-- Thêm replay: lưu input + seed theo tick, phát lại trận đấu.
-- Thêm rollback netcode hoặc client-side prediction để giảm độ trễ.
-- Thêm asset sprite/âm thanh thật, nhạc nền theo trận.
-- Thêm controller/gamepad API.
-- Thêm chế độ 2v2, spectator mode.
-- Thêm nhiều sân đấu, thời tiết, phá hủy môi trường.
+Muốn trận đấu lâu hơn, tăng `MATCH.hp` hoặc giảm sát thương trong `LIGHT_COMBO`.
 
-## 9. Lưu ý
+---
 
-- Đây là game fan-made phục vụ học tập, không dùng tài sản có bản quyền của Dragon Ball.
-- Nếu deploy production, nên dùng reverse proxy (Nginx/Caddy), HTTPS/WSS và tách process game tick nếu lượng phòng lớn.
-- Server hiện chạy một process, phù hợp demo và chơi LAN/nhóm nhỏ.
+## Cấu trúc thư mục
+
+```text
+pvp/
+├── index.html                 # Menu, HUD overlay, hướng dẫn, pause, kết quả
+├── css/style.css              # Giao diện responsive, font, animation UI
+├── js/
+│   ├── config.js              # TOÀN BỘ chỉ số cân bằng & cấu hình AI
+│   ├── input.js               # Bàn phím, edge detection, đọc điều khiển
+│   ├── audio.js               # Nhạc nền & SFX tổng hợp bằng WebAudio
+│   ├── effects.js             # Hạt, projectile, beam, screen shake
+│   ├── fighter.js             # Vật lý, trạng thái, combat, combo, guard, Ki
+│   ├── ai.js                  # Cây quyết định của bot theo độ khó
+│   ├── renderer.js            # Khung renderer & helper bo góc
+│   ├── renderer-char.js       # Vẽ nhân vật blocky, pose, aura
+│   ├── renderer-head.js       # Đầu/tóc/mặt nhân vật
+│   ├── renderer-hud.js        # HP/Ki/Guard, beam, cinematic, overlay
+│   ├── game.js                # Vòng lặp, luật trận, round, rush, Siêu Nộ, UI
+│   └── main.js                # Khởi động game
+├── assets/
+│   ├── arena.png              # Sân đấu
+│   ├── char-carrot*.png       # Ảnh Cà Rốt (gốc + cutout)
+│   ├── char-cadic*.png        # Ảnh Ca Đíc (gốc + cutout)
+│   └── favicon.svg
+├── .github/workflows/pages.yml
+├── .nojekyll
+└── README.md
+```
+
+---
+
+## Ghi chú về âm thanh & bản quyền
+
+- **Không có file âm thanh Dragon Ball nào được đóng gói.** Mọi SFX và nhạc nền đều được **tổng hợp trực tiếp bằng Web Audio API** trong `js/audio.js` (oscillator + noise + filter) theo phong cách anime đối kháng.
+- Không sử dụng nhạc, giọng nói hoặc hiệu ứng có bản quyền. Nếu bạn muốn thay bằng file âm thanh riêng, hãy thêm vào `assets/` và cập nhật `js/audio.js`.
+- Hình ảnh nhân vật/sân đấu do người dùng cung cấp cho dự án này. Trước khi phát hành công khai, hãy chắc chắn bạn có quyền sử dụng chúng.
+
+---
+
+## Trình duyệt hỗ trợ
+
+Chrome, Edge, Firefox và Safari phiên bản mới. Game dùng Canvas 2D, Web Audio API và `requestAnimationFrame`; không cần WebGL.
+
+---
+
+Made with ❤️ và rất nhiều Ki.
