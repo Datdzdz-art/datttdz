@@ -1,0 +1,5 @@
+node_modules/
+.env
+*.log
+menu.png
+battle.png

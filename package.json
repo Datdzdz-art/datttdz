@@ -1,0 +1,42 @@
+{
+  "name": "dragon-ball-combat-2d",
+  "version": "1.0.0",
+  "description": "2D Dragon Ball style fighting game - browser PvP with Socket.IO",
+  "main": "desktop/main.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test",
+    "app": "electron .",
+    "build:portable": "electron-builder --win portable --x64"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  },
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.dragoncombat.desktop",
+    "productName": "Combat Offline",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "desktop/**/*",
+      "server.js",
+      "public/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "portable",
+      "artifactName": "Combat-Offline-${version}.${ext}"
+    }
+  },
+  "allowScripts": {
+    "electron@39.8.10": true
+  }
+}
