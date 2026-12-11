@@ -1,5 +1,15 @@
-node_modules/
-.env
+﻿# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Logs / temp
 *.log
-menu.png
-battle.png
+*.tmp
+*.bak
+
+# Local build artifacts (keep dist/ if you want to publish the exe)
+build/packages/
+*.pdb
